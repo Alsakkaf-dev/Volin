@@ -1,0 +1,13 @@
+The fonts in this folder are subsets: only the characters this site needs were kept.
+
+vazirmatn-ar.woff2, vazirmatn-latin.woff2
+  Vazirmatn, Copyright The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)
+  SIL Open Font License 1.1, https://openfontlicense.org
+
+montserrat-800.woff2, montserrat-800i.woff2
+  Montserrat, Copyright The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+  SIL Open Font License 1.1, https://openfontlicense.org
+
+kufi-bold.woff2
+  Noto Kufi Arabic, Copyright Google LLC
+  Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0

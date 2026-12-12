@@ -1,0 +1,2 @@
+# GitHub Pages: copy the built files as they are. Folders that start with "_" are never published.
+exclude: [README.md]
