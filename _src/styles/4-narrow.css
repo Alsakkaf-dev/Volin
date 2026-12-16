@@ -10,14 +10,18 @@
   .shelf-pic{height:min(84vw,420px)}
   .shelf-pic img{max-height:min(84vw,420px)}
   .hero{min-height:0}
-  .hero-row{grid-template-columns:minmax(0,1fr);gap:0}
-  .hero-copy{padding-block:28px 8px}
-  .hero-lineup{margin-block-end:-12%}
+  .hero-row{display:block;padding-block-start:0}
+  .film{position:relative;inset:auto;z-index:0;width:auto;aspect-ratio:1;max-height:64svh;margin-inline:calc(-1*var(--gutter));-webkit-mask:none;mask:none}
+  .film::after{background:linear-gradient(#06241a99,#06241a00 26%,#06241a00 76%,#06241a)}
+  .hero-copy{display:flex;flex-direction:column;max-width:none;padding-block:0 30px}
+  .chapters{order:-1;margin-block:-8px 22px}
+  .now{min-height:3.4rem}
+  .cap span{font-size:1.0625rem}
+  .cap a{gap:10px}
+  .cap .plate{font-size:.875rem}
+  .rail small{display:none}
+  .rail button{font-size:.8125rem}
   .hero-finder::before{inset-inline:0;border-radius:0}
-  .hero-lineup img{max-height:none}
-  .stage picture,.stage img{object-position:22% 100%}
-  .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(#06241af2 22%,#06241ab8 44%,#06241a00 66%)}
-  .stage video{display:none}
   .pack,.company-grid,.questions,.two,.prod-row,.calc,.about-head,.contact{grid-template-columns:minmax(0,1fr)}
   .pack-pic img{aspect-ratio:4/3}
   .cols,.steps ol{grid-template-columns:minmax(0,1fr)}

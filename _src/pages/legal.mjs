@@ -40,7 +40,7 @@ export const terms = {
     ['طلبات الأسعار', 'القائمة التي ترسلها هي طلب سعر وليست عقد شراء. يصبح الطلب ملزمًا عندما نرسل عرض سعر مكتوبًا وتقبله. يوضح العرض الأسعار وضريبة القيمة المضافة والتوفر والتسليم.'],
     ['اختيار الزيت', `دليل صانع المركبة هو المرجع الأول دائمًا. صفحة <a href="${url(lang, '/finder/')}">اختر زيتك</a> تطابق ما تدخله مع المواصفات المطبوعة على ملصقاتنا، ولا تحل محل الدليل أو رأي فني مختص.`],
     ['معلومات المنتجات', 'نحرص على أن تطابق المواصفات المنشورة ملصق العبوة. إن وجدت اختلافًا فاعتمد ما على العبوة التي بين يديك وأخبرنا به. قد يختلف شكل العبوة عن الصورة بعد تحديث الملصق.'],
-    ['العلامات والمحتوى', 'VOLIN وشعارها وصور المنتجات ونصوص الموقع تخص الشركة، ولا يجوز استخدامها تجاريًا دون إذن مكتوب. أسماء API وSAE وبقية العلامات تخص أصحابها، وتُذكر هنا لوصف المواصفات فقط. بعض الصور الخلفية في الموقع صور تعبيرية مولّدة بالحاسب.'],
+    ['العلامات والمحتوى', 'VOLIN وشعارها وصور المنتجات ونصوص الموقع تخص الشركة، ولا يجوز استخدامها تجاريًا دون إذن مكتوب. أسماء API وSAE وبقية العلامات تخص أصحابها، وتُذكر هنا لوصف المواصفات فقط. بعض الصور الخلفية في الموقع، ومشاهد فيلم الصفحة الرئيسية، صور تعبيرية مولّدة بالحاسب، أما العبوات في الفيلم فمن صور الشركة.'],
     ['النظام المطبق', 'تخضع هذه الشروط لأنظمة المملكة العربية السعودية، وتختص محاكمها بأي نزاع يتعلق بها.'],
     ['تواصل معنا', `لأي سؤال عن هذه الشروط: ${mail} أو ${ltr(c.phoneText)}.`],
   ]) : doc(lang, 'Terms of use', [
@@ -48,7 +48,7 @@ export const terms = {
     ['Quote requests', 'The list you send is a request for a price, not a purchase contract. An order becomes binding when we send a written quote and you accept it. The quote states prices, VAT, availability and delivery.'],
     ['Choosing an oil', `The vehicle maker's manual always comes first. The <a href="${url(lang, '/finder/')}">oil finder</a> compares what you enter with the specifications printed on our labels. It does not replace the manual or the advice of a qualified technician.`],
     ['Product information', 'We take care that the published specifications match the pack label. If you find a difference, rely on the pack in your hands and let us know. The pack may look different from the picture after a label update.'],
-    ['Trademarks and content', 'VOLIN, its logo, the product pictures and the text on this website belong to the company and may not be used commercially without written permission. API, SAE and other marks belong to their owners and are mentioned only to describe specifications. Some background pictures are computer-generated illustrations.'],
+    ['Trademarks and content', 'VOLIN, its logo, the product pictures and the text on this website belong to the company and may not be used commercially without written permission. API, SAE and other marks belong to their owners and are mentioned only to describe specifications. Some background pictures, and the scenes of the film on the home page, are computer-generated illustrations. The packs in the film come from the company’s own photos.'],
     ['Governing law', 'These terms are governed by the laws of Saudi Arabia, and its courts have jurisdiction over any related dispute.'],
     ['Contact', `For any question about these terms: ${mail} or ${c.phoneText}.`],
   ])),
