@@ -74,25 +74,75 @@ if (head) {
   stick();
 }
 
-/* Hero film: large screens only, never when the visitor asked for less motion or less data */
-const film = $('.stage video');
-if (film && matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)').matches && !navigator.connection?.saveData) {
-  const button = $('[data-film]');
-  let wanted = true;
-  const play = () => film.play().then(() => { film.classList.add('on'); button.hidden = false; }, () => {});
-  const start = () => {
-    film.src = film.dataset.src;
-    film.addEventListener('canplaythrough', play, { once: true });
-    film.load();
-    new IntersectionObserver(([e]) => { if (film.classList.contains('on')) e.isIntersecting && wanted ? play() : film.pause(); }).observe(film);
+/* Hero film. The ad plays as the first screen, without its burned-in words: the page writes them in its own language,
+   in time with the picture, and every chapter can be jumped to. It waits for the page to finish loading, stops when it is
+   off screen or the tab is hidden, and never starts by itself for visitors who asked for less motion or less data. */
+const pickSource = (v) => $$('source', v).find((s) => (!s.media || matchMedia(s.media).matches) && v.canPlayType(s.type))?.dataset.src;
+const hero = $('[data-hero]');
+const heroFilm = hero && $('.film video', hero);
+let heroWanted = false, heroPlay = () => {}, heroDecide = () => {};
+if (heroFilm) {
+  const toggle = $('[data-film]', hero);
+  const parts = $$('[data-seek]', hero).map((el) => ({ el, from: +el.dataset.seek, to: +el.dataset.to, p: -1 }));
+  const caps = $$('[data-cap]', hero).map((el) => ({ el, from: +el.dataset.from, to: +el.dataset.to }));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  let loaded = false, seen = true, frame = 0;
+  heroWanted = !calm;
+  const label = (on) => {
+    toggle.innerHTML = on ? ICONS.pause : ICONS.play;
+    toggle.setAttribute('aria-label', on ? L('أوقف الفيلم', 'Pause the film') : L('شغّل الفيلم', 'Play the film'));
   };
-  button.addEventListener('click', () => {
-    wanted = !wanted;
-    wanted ? play() : film.pause();
-    button.innerHTML = wanted ? ICONS.pause : ICONS.play;
-    button.setAttribute('aria-label', wanted ? L('أوقف حركة الخلفية', 'Pause the background film') : L('شغّل حركة الخلفية', 'Play the background film'));
-  });
+  const draw = () => {
+    const t = heroFilm.currentTime;
+    for (const p of parts) {
+      const k = Math.round(Math.min(1, Math.max(0, (t - p.from) / (p.to - p.from))) * 400) / 400;
+      if (k !== p.p) { p.el.style.setProperty('--p', k); p.p = k; }
+      if (t >= p.from && t < p.to) p.el.setAttribute('aria-current', 'step'); else p.el.removeAttribute('aria-current');
+    }
+    for (const c of caps) c.el.classList.toggle('on', t >= c.from && t < c.to);
+    cancelAnimationFrame(frame);
+    if (!heroFilm.paused) frame = requestAnimationFrame(draw);
+  };
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    const src = pickSource(heroFilm);
+    if (src) { heroFilm.src = src; heroFilm.load(); }
+  };
+  heroPlay = () => {
+    load();
+    heroFilm.play().then(() => { hero.classList.add('is-on'); label(true); draw(); }, (e) => {
+      // Blocked by the browser (an iPhone in Low Power Mode, for one): keep the still picture until the visitor presses play.
+      if (e.name === 'NotAllowedError') { heroWanted = false; label(false); }
+    });
+  };
+  const decide = heroDecide = () => { if (heroWanted && seen && !document.hidden && !$('.theater[open]')) heroPlay(); else heroFilm.pause(); };
+  heroFilm.addEventListener('pause', () => { label(false); draw(); });
+  heroFilm.addEventListener('seeked', draw);
+  toggle.addEventListener('click', () => { heroWanted = heroFilm.paused; heroWanted ? heroPlay() : heroFilm.pause(); });
+  for (const p of parts) p.el.addEventListener('click', () => { heroWanted = true; load(); heroFilm.currentTime = p.from + 0.01; heroPlay(); });
+  label(false);
+  const start = () => {
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; decide(); }, { threshold: 0.2 }).observe(heroFilm);
+    document.addEventListener('visibilitychange', decide);
+  };
   if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+}
+
+/* The ad with sound, on demand. Opening it pauses the hero film; closing it lets the hero carry on. */
+const theater = $('#theater');
+if (theater) {
+  const tv = $('video', theater);
+  for (const b of $$('[data-theater]')) b.addEventListener('click', () => {
+    heroFilm?.pause();
+    if (!tv.getAttribute('src')) tv.src = pickSource(tv) ?? '';
+    theater.showModal();
+    tv.currentTime = 0;
+    tv.play().catch(() => {});
+  });
+  theater.addEventListener('close', () => { tv.pause(); heroDecide(); });
+  theater.addEventListener('click', (e) => { if (e.target === theater) theater.close(); });
+  $('[data-close-theater]', theater).addEventListener('click', () => theater.close());
 }
 
 /* Oil finder */

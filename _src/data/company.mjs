@@ -20,5 +20,5 @@ export const company = {
     postal: '22349',
   },
   map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('طريق مكة القديم، حي الفاروق، جدة 22349'),
-  updated: '2026-12-12',
+  updated: '2026-12-16',
 };
