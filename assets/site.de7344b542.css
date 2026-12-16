@@ -455,7 +455,9 @@ fieldset.seg input:focus-visible+span{outline:3px solid #b07d08;outline-offset:2
 .hero-copy{display:flex;flex-direction:column;max-width:none;padding-block:0 30px}
 .chapters{order:-1;margin-block:-8px 22px}
 .now{min-height:3.4rem}
-.cap span{font-size:1.125rem}
+.cap span{font-size:1.0625rem}
+.cap a{gap:10px}
+.cap .plate{font-size:.875rem}
 .rail small{display:none}
 .rail button{font-size:.8125rem}
 .hero-finder::before{inset-inline:0;border-radius:0}
